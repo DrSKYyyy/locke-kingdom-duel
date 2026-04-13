@@ -1,0 +1,732 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: transparent;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    background-image: url('assets/进化路线.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* 魔法阵背景 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="none" stroke="rgba(255,215,0,0.1)" stroke-width="2"/><circle cx="100" cy="100" r="75" fill="none" stroke="rgba(255,215,0,0.1)" stroke-width="2"/><circle cx="100" cy="100" r="55" fill="none" stroke="rgba(255,215,0,0.1)" stroke-width="2"/><path d="M100 5 L100 195" fill="none" stroke="rgba(255,215,0,0.1)" stroke-width="1"/><path d="M5 100 L195 100" fill="none" stroke="rgba(255,215,0,0.1)" stroke-width="1"/><path d="M35.35 35.35 L164.65 164.65" fill="none" stroke="rgba(255,215,0,0.1)" stroke-width="1"/><path d="M35.35 164.65 L164.65 35.35" fill="none" stroke="rgba(255,215,0,0.1)" stroke-width="1"/></svg>');
+    background-repeat: repeat;
+    z-index: -1;
+}
+
+/* 音乐控制按钮 */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.music-btn {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid #ffd700;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+/* 容器样式 */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* 标题样式 */
+h1, h2, h3 {
+    color: #333;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #1e90ff;
+}
+
+h2 {
+    font-size: 2em;
+    color: #228b22;
+}
+
+/* 段落样式 */
+p {
+    color: #555;
+    font-size: 1.1em;
+    margin-bottom: 20px;
+}
+
+/* 输入组样式 */
+.input-group {
+    margin: 20px 0;
+}
+
+#avatar-info {
+    font-size: 0.9em;
+    color: #666;
+    margin: 10px 0 20px;
+    text-align: center;
+}
+
+input[type="text"] {
+    padding: 12px 20px;
+    font-size: 1.1em;
+    border: 3px solid #ffd700;
+    border-radius: 25px;
+    width: 300px;
+    margin-right: 10px;
+    outline: none;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+    transform: scale(1.02);
+}
+
+/* 按钮样式 */
+.btn-primary {
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+    border: none;
+    border-radius: 25px;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+}
+
+/* 状态样式 */
+.state {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+    background: transparent;
+}
+
+.state.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 对阵图样式 */
+.bracket {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 50px 0;
+    position: relative;
+}
+
+.player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 150px;
+}
+
+.player img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    margin-bottom: 10px;
+    background: white;
+}
+
+.player span {
+    font-weight: bold;
+    color: #333;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.connector {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.horizontal-line {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(to right, #ffd700, #ffed4e);
+    animation: line-glow 2s infinite;
+    width: 0;
+    transition: width 0.5s ease;
+}
+
+.horizontal-line.active {
+    width: 100px;
+}
+
+.horizontal-line.left-line {
+    left: 0;
+}
+
+.horizontal-line.right-line {
+    right: 0;
+}
+
+.vs-container {
+    position: relative;
+    z-index: 1;
+}
+
+.vs-text {
+    font-size: 2em;
+    font-weight: bold;
+    color: #ff6b6b;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    animation: vs-shake 0.5s ease infinite alternate;
+}
+
+.vertical-line {
+    position: absolute;
+    width: 2px;
+    background: linear-gradient(to bottom, #ffd700, #ffed4e);
+    animation: line-glow 2s infinite;
+    height: 0;
+    transition: height 0.5s ease;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.vertical-line.active {
+    height: 100px;
+}
+
+.vertical-line.win-line {
+    top: -100px;
+}
+
+.vertical-line.lose-line {
+    bottom: -100px;
+}
+
+.trophy-container {
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.winner-text {
+    position: absolute;
+    top: -250px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.winner-text.active {
+    opacity: 1;
+    animation: text-glow 1s ease infinite alternate;
+}
+
+.trophy-container.active {
+    opacity: 1;
+}
+
+#trophy-image {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+}
+
+#win-prize-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    border: 2px solid #ffd700;
+}
+
+.out-text {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #ff6b6b;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.out-text.active {
+    opacity: 1;
+}
+
+@keyframes vs-shake {
+    0% {
+        transform: rotate(-5deg);
+    }
+    100% {
+        transform: rotate(5deg);
+    }
+}
+
+/* 对战动画样式 */
+.battle-text {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+    animation: text-glow 1s ease infinite alternate;
+}
+
+.battle-arena {
+    position: relative;
+    width: 400px;
+    height: 200px;
+    margin: 30px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.battle-avatar {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    background: white;
+    background-size: cover;
+    background-position: center;
+    transition: all 0.5s ease;
+}
+
+.battle-avatar.left {
+    left: 50px;
+    animation: battle-shake-left 1s ease infinite alternate;
+}
+
+.battle-avatar.right {
+    right: 50px;
+    animation: battle-shake-right 1s ease infinite alternate;
+}
+
+.battle-vs {
+    position: relative;
+    z-index: 1;
+}
+
+.battle-vs-text {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #ff6b6b;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    animation: vs-shake 0.5s ease infinite alternate;
+}
+
+.result-buttons {
+    margin-top: 30px;
+    display: none;
+}
+
+@keyframes battle-shake-left {
+    0% {
+        transform: translateX(0) rotate(0deg);
+    }
+    50% {
+        transform: translateX(20px) rotate(5deg);
+    }
+    100% {
+        transform: translateX(0) rotate(0deg);
+    }
+}
+
+@keyframes battle-shake-right {
+    0% {
+        transform: translateX(0) rotate(0deg);
+    }
+    50% {
+        transform: translateX(-20px) rotate(-5deg);
+    }
+    100% {
+        transform: translateX(0) rotate(0deg);
+    }
+}
+
+.result-buttons button {
+    margin: 0 10px;
+}
+
+/* 单个按钮的样式 */
+.btn-primary.single {
+    display: block;
+    margin: 0 auto;
+}
+
+/* 颁奖结果样式 */
+.prize-container {
+    margin: 50px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 4px solid #ffd700;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    max-width: 400px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 奖品图片样式 */
+#prize-image {
+    width: auto;
+    height: auto;
+    max-width: 300px;
+    max-height: 300px;
+    margin-bottom: 20px;
+    border: 3px solid #ffd700;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    background: white;
+    object-fit: contain;
+}
+
+/* 额外图片样式 */
+#extra-image {
+    width: auto;
+    height: auto;
+    max-width: 200px;
+    max-height: 200px;
+    margin-top: 15px;
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    background: white;
+    object-fit: contain;
+}
+
+.prize-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        to bottom right,
+        rgba(255, 215, 0, 0) 0%,
+        rgba(255, 215, 0, 0.3) 50%,
+        rgba(255, 215, 0, 0) 100%
+    );
+    transform: rotate(45deg);
+    animation: shine 3s ease-in-out infinite;
+}
+
+#prize-image {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 20px;
+    border: 3px solid #ffd700;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    background: white;
+}
+
+#prize-name {
+    color: #ffd700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+#prize-description {
+    color: #666;
+    font-style: italic;
+}
+
+/* 口令解锁样式 */
+.password-container {
+    margin: 30px auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 3px solid #ffd700;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    max-width: 400px;
+    display: none;
+}
+
+.password-container.active {
+    display: block;
+}
+
+.password-hint {
+    font-size: 0.9em;
+    color: #999;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+.password-text {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #ff6b6b;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(255, 107, 107, 0.1);
+    border: 2px dashed #ff6b6b;
+    border-radius: 10px;
+}
+
+/* 奖品图片过渡动画 */
+#prize-image {
+    transition: all 0.5s ease;
+}
+
+#prize-image.fade-out {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+#prize-image.fade-in {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* 显示第二张图片的按钮 */
+#show-second-image-btn {
+    margin-top: 20px;
+    display: none;
+}
+
+/* 背景装饰样式 */
+.decorations {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.decoration-item {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    opacity: 0.3;
+    animation: float 10s ease-in-out infinite;
+}
+
+/* 动画效果 */
+@keyframes line-glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+    }
+}
+
+@keyframes move-left {
+    0% {
+        left: -100px;
+    }
+    50% {
+        left: 150px;
+    }
+    100% {
+        left: 100px;
+    }
+}
+
+@keyframes move-right {
+    0% {
+        right: -100px;
+    }
+    50% {
+        right: 150px;
+    }
+    100% {
+        right: 100px;
+    }
+}
+
+@keyframes flash {
+    0%, 100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes text-glow {
+    0% {
+        text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+    }
+    100% {
+        text-shadow: 2px 2px 10px rgba(255, 215, 0, 0.8);
+    }
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+    100% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 10px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    h2 {
+        font-size: 1.5em;
+    }
+
+    input[type="text"] {
+        width: 250px;
+        margin-right: 5px;
+    }
+
+    .btn-primary {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+
+    .bracket {
+        flex-direction: column;
+    }
+
+    .connector {
+        transform: rotate(90deg);
+        margin: 20px 0;
+    }
+
+    .battle-arena {
+        width: 300px;
+        height: 150px;
+    }
+
+    .battle-avatar {
+        width: 80px;
+        height: 80px;
+    }
+
+    .result-buttons button {
+        display: block;
+        margin: 10px auto;
+    }
+
+    .prize-container {
+        max-width: 300px;
+        padding: 20px;
+    }
+
+    #prize-image {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5em;
+    }
+
+    input[type="text"] {
+        width: 200px;
+        margin-bottom: 10px;
+    }
+
+    .battle-arena {
+        width: 250px;
+        height: 120px;
+    }
+
+    .battle-avatar {
+        width: 60px;
+        height: 60px;
+    }
+}
