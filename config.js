@@ -24,7 +24,7 @@ const GAME_CONFIG = {
       secondName: "粉星仔的蛋",
       emo: "assets/笑脸.png",
       description: "安慰奖，打开有惊喜！",
-      secondDescription: "嘻嘻骗你的，我怎么会不给你呢"
+      secondDescription: "嘻嘻骗你的，输了也有"
     }
   },
   // 背景图片
@@ -40,7 +40,13 @@ const GAME_CONFIG = {
     "一决胜负！"
   ],
   // 失败结局的口令
-  losePassword: "孙浩天太帅啦！"
+  losePassword: "泡泡茶壶大人太帅啦！",
+  // 背景音乐配置
+  bgm: {
+    bgm1: "assets/人鱼湾.mp3", // 初始界面背景音乐
+    bgm2: "assets/反转进行曲.mp3", // 对战界面背景音乐
+    bgm3: "assets/王国城堡.mp3"  // 结局界面背景音乐
+  }
 };
 
 // 导出配置对象

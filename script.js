@@ -5,8 +5,9 @@ let currentState = 'a';
 let friendAvatarUrl = '';
 
 // 音效元素
-const bgmPeace = document.getElementById('bgm-peace');
-const bgmBattle = document.getElementById('bgm-battle');
+const bgm1 = document.getElementById('bgm1');
+const bgm2 = document.getElementById('bgm2');
+const bgm3 = document.getElementById('bgm3');
 const soundClick = document.getElementById('sound-click');
 const soundImpact = document.getElementById('sound-impact');
 const soundReward = document.getElementById('sound-reward');
@@ -61,11 +62,16 @@ function init() {
     // 创建背景装饰
     createDecorations();
     
+    // 设置背景音乐源
+    bgm1.src = config.bgm.bgm1;
+    bgm2.src = config.bgm.bgm2;
+    bgm3.src = config.bgm.bgm3;
+    
     // 绑定事件
     bindEvents();
     
     // 播放背景音乐
-    playBgm('peace');
+    playBgm('bgm1');
 }
 
 // 设置全局背景图片
@@ -246,19 +252,19 @@ function switchState(state) {
     switch (state) {
         case 'a':
             stateA.classList.add('active');
-            playBgm('peace');
+            playBgm('bgm1');
             break;
         case 'b':
             stateB.classList.add('active');
-            playBgm('peace');
+            playBgm('bgm1');
             break;
         case 'c':
             stateC.classList.add('active');
-            playBgm('battle');
+            playBgm('bgm2');
             break;
         case 'd':
             stateD.classList.add('active');
-            playBgm('peace');
+            playBgm('bgm3');
             break;
     }
     
@@ -270,16 +276,20 @@ function playBgm(type) {
     if (!isMusicOn) return;
     
     // 停止所有背景音乐
-    bgmPeace.pause();
-    bgmBattle.pause();
-    bgmPeace.currentTime = 0;
-    bgmBattle.currentTime = 0;
+    bgm1.pause();
+    bgm2.pause();
+    bgm3.pause();
+    bgm1.currentTime = 0;
+    bgm2.currentTime = 0;
+    bgm3.currentTime = 0;
     
     // 播放指定背景音乐
-    if (type === 'peace') {
-        bgmPeace.play().catch(e => console.log('背景音乐播放失败:', e));
-    } else if (type === 'battle') {
-        bgmBattle.play().catch(e => console.log('战斗音乐播放失败:', e));
+    if (type === 'bgm1') {
+        bgm1.play().catch(e => console.log('背景音乐1播放失败:', e));
+    } else if (type === 'bgm2') {
+        bgm2.play().catch(e => console.log('背景音乐2播放失败:', e));
+    } else if (type === 'bgm3') {
+        bgm3.play().catch(e => console.log('背景音乐3播放失败:', e));
     }
 }
 
